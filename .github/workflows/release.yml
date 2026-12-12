@@ -1,0 +1,37 @@
+# Pushing a version tag such as v1.0.0 tests the code, builds the .exe and
+# publishes a release. The tag's message becomes the release notes.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      - name: Check that the tag matches the code version
+        run: |
+          $version = python -c "import elastic_compression; print(elastic_compression.__version__)"
+          if ($env:TAG -ne "v$version") { throw "Tag $env:TAG does not match version $version" }
+
+      - name: Test and build
+        run: .\build_exe.ps1
+
+      - name: Publish release
+        run: |
+          # checkout does not keep the tag's message, so fetch the tag itself
+          git fetch --force origin "refs/tags/${env:TAG}:refs/tags/${env:TAG}"
+          gh release create $env:TAG dist\ElasticCompression.exe --verify-tag --notes-from-tag --title "Elastic Compression Calculator $env:TAG"

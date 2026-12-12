@@ -34,6 +34,10 @@ print(r.micrometres, r.contacts[0].max_pressure, r.warnings)
 Forces are in N, lengths in mm, angles in degrees and Young's modulus in GPa.
 `CASES[n].fields` lists the inputs each case needs.
 
+To publish a new version, change `__version__` in `elastic_compression/__init__.py`, commit, then
+push an annotated tag with the same number (`git tag -a v1.0.1`). GitHub Actions tests the code,
+builds the `.exe` and publishes the release, using the tag's message as the release notes.
+
 ## Files
 
 | File | Contents |
