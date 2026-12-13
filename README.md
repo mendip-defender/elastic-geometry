@@ -73,3 +73,7 @@ follows the published formula, which gives 8.727 µm for both.
   The program shows the maximum contact pressure but does not check it against a material limit.
 - Material values are approximate. NIST notes that alloys can vary by 10 % or more.
 - A warning appears when the contact area is too large for the theory to be reliable.
+
+## Licence
+
+Free to use, change and share, including commercially, under the [MIT licence](LICENSE).
